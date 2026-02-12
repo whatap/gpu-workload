@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference
+  namespace: gpu
+  labels:
+    project: inference
+    team: data-science
+    datacenter: dc-2
+    cost_center: analytics
+spec:
+  replicas: 21
+  selector:
+    matchLabels:
+      project: inference
+  template:
+    metadata:
+      labels:
+        project: inference
+        team: data-science
+        datacenter: dc-2
+        cost_center: analytics
+    spec:
+      containers:
+        - name: inference
+          image: gpu-sim/inference:latest
+          env:
+            - name: SLEEP_SEC
+              value: "30"
+            - name: INFER_DURATION
+              value: "3"
+            - name: MATRIX_DIM
+              value: "2048"
+          resources:
+            limits:
+              nvidia.com/mig-1g.5gb: "1"

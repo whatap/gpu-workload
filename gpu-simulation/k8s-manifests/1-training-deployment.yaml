@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: training
+  namespace: gpu
+  labels:
+    project: training
+    team: ml-platform
+    datacenter: dc-1
+    cost_center: ai-infra
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: training
+  template:
+    metadata:
+      labels:
+        project: training
+        team: ml-platform
+        datacenter: dc-1
+        cost_center: ai-infra
+    spec:
+      containers:
+        - name: training
+          image: gpu-sim/training:latest
+          env:
+            - name: MATRIX_SIZE
+              value: "8192"
+            - name: COMPUTE_INTERVAL
+              value: "0.5"
+            - name: VRAM_ALLOC_GB
+              value: "8"
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
